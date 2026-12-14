@@ -7,19 +7,10 @@
       "entrypoint": "src/app.ts",
       "buildCommand": "pnpm run build"
     },
-    "mockup-sandbox": {
-      "root": "artifacts/mockup-sandbox",
-      "framework": "vite",
-      "buildCommand": "BASE_PATH=/ pnpm run build",
-      "outputDirectory": "dist",
-      "rewrites": [
-        { "source": "/(.*)", "destination": "/index.html" }
-      ]
-    },
     "portfolio": {
       "root": "artifacts/portfolio",
       "framework": "vite",
-      "buildCommand": "BASE_PATH=/ pnpm run build",
+      "buildCommand": "PORT=5173 BASE_PATH=/ pnpm run build",
       "outputDirectory": "dist/public",
       "rewrites": [
         { "source": "/(.*)", "destination": "/index.html" }
