@@ -60,7 +60,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30">
-      <PageMeta title="Vaishali Goel | Product Manager, Engineering & AI" description={personal.tagline} />
+      <PageMeta title="Vaishali Goel | Technical Product Manager, Enterprise Platforms & AI" description={personal.tagline} />
       <Navbar />
       
       <main>

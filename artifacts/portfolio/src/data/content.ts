@@ -4,7 +4,7 @@
 
 export const personal = {
   name: "Vaishali Goel",
-  title: "Product Manager | Engineering & AI",
+  title: "Technical Product Manager | Enterprise Platforms & AI",
   tagline:
     "15+ years turning complex business and technical problems into products that ship. I combine deep engineering experience with product discovery, strategy, technical architecture, and cross-functional execution across enterprise platforms and AI.",
   email: "vaishali221@gmail.com",
@@ -17,13 +17,14 @@ export const personal = {
   stats: [
     { value: "15+", label: "Years Across Engineering & Product" },
     { value: "2× Winner", label: "FWA AI Hackathon + The Gen Academy Mastering Agentic AI - Demo Day" },
-    { value: "$1.5M", label: "Annual Savings from Print Transformation" },
+    { value: "$1.5M", label: "Est. Annual Savings, Print Transformation" },
   ],
   bio: `I’m a technical product leader with 15+ years across enterprise engineering and product delivery. My career started in software engineering, but my work has increasingly centered on product discovery, requirements, system design, stakeholder alignment, prioritization, and cross-functional execution.
 I’m often brought into problems where the business need is still ambiguous. I translate those problems into current/future-state workflows, product requirements, technical architecture, risks, tradeoffs, and implementation plans that engineering teams can execute.
 That combination of engineering depth and product thinking lets me move comfortably between users, business stakeholders, designers, engineers, vendors, and leadership—and still go deep into APIs, data, integrations, cloud, and AI when the problem requires it.
+I also ship AI products end to end. I packaged the guest-message triage from my StayOps AI project as a portable Agent Skill and published it as a paid skill on the Agensi marketplace, where hosts can use it in Claude Code, Cursor, and other AI agents.
 
-What I bring: Product discovery · Technical strategy · 0→1 execution · AI product design · Cross-functional leadership · Enterprise platforms`,
+What I bring: Product discovery · Technical strategy · 0→1 execution · AI product design · Shipped Agent Skills · Cross-functional leadership · Enterprise platforms`,
 };
 
 export const projects = [
@@ -31,10 +32,10 @@ export const projects = [
     id: 1,
     title: "Enterprise Print Modernization",
     description:
-        "Led product and technical delivery for the transition of enterprise print operations to Fiserv, turning business pressures around declining print volume and fixed operating costs into requirements, solution design, vendor integrations, testing, and production rollout.",
+        "Owned the Order Integrator solution design and led application-side engineering for the Fiserv and Regal print-vendor transition, defining impacts across order processing, job costing, shipping, settlement, and archiving and coordinating vendor handoffs, testing, and production rollout.",
     status: "Launched" as const,
     tags: ["Product Strategy", "Cross-functional Delivery", "Vendor Management", "Technical Solution"],
-    impact: "~$1.5M estimated annual savings",
+    impact: "Initiative estimated to save ~$1.5M annually",
     link: null,
   },
   {
@@ -51,7 +52,7 @@ export const projects = [
     id: 3,
     title: "Legacy Platform Modernization",
     description:
-        "Architected and led modernization of a 20+ year legacy order printing fulfillment platform, eliminating 40K+ lines of DAO code through JPA migration. Spearheaded Java 11/17, Docker, GitHub, RHEL, and CI/CD adoption across the team.",
+        "Helped lead modernization of a 20+ year order-processing platform, removing 40K+ lines of legacy DAO code through JPA migration and supporting Java 11/17, Docker, GitHub, RHEL, and CI/CD adoption across the team.",
     status: "Launched" as const,
     tags: ["Java", "JPA", "Docker", "CI/CD", "Platform Migration"],
     impact: "Reduced application deployment time by over 90%, from 1–2 hours to under 5 minutes.",
@@ -71,10 +72,10 @@ export const projects = [
     id: 5,
     title: "Warehouse Application Portfolio Strategy",
     description:
-      "Helped shape the roadmap for ~10 warehouse applications by evaluating which systems should be retired, maintained, or modernized. Combined technical condition, supportability, business needs, and future-state considerations to guide portfolio priorities.",
+      "Key contributor to lifecycle strategy for ~10 warehouse applications, recommending which systems should be retired, maintained, or modernized. Weighed vendor maintenance costs, outdated software, upgrade limits, support responsiveness, and business needs to guide portfolio priorities.",
     status: "Launched" as const,
     tags: ["Product Strategy", "Roadmapping", "Portfolio Management", "Modernization"],
-    impact: "~$178,000 estimated annual savings",
+    impact: "~$178K estimated annual savings",
     year: "2026",
     link: null,
   },
@@ -82,7 +83,7 @@ export const projects = [
     id: 6,
     title: "Cloud-Native Reporting Pipeline",
     description:
-        "Designed and built serverless data pipelines using AWS Lambda, S3, Snowflake, and Tableau to automate enterprise reporting workflows that previously required significant manual effort across multiple teams.",
+        "Helped design and build serverless data pipelines using AWS Lambda, S3, Snowflake, and Tableau to automate enterprise reporting workflows that previously required significant manual effort across multiple teams.",
     status: "Launched" as const,
     tags: ["AWS Lambda", "Snowflake", "Tableau", "Data Engineering"],
     impact: "70% reduction in manual reporting effort",
@@ -105,7 +106,7 @@ export const projects = [
         "Mentoring teams building AI Launchpad, knowledge-bot, and automation-workflow projects. Guide solution design and engineering choices, establish JIRA and project execution structure, and help teams translate ideas into actionable delivery plans.",
     status: "In Progress" as const,
     tags: ["AI Agents", "Mentorship", "Product Leadership", "LLM", "RAG", "Product and UX designing"],
-    impact: "Multiple teams shipped working AI prototypes",
+    impact: "Converted 2 PRDs into 27 epics and 124 JIRA stories; introduced a 150+ question evaluation set",
     year: "2026",
     link: null,
   },
@@ -187,7 +188,7 @@ export const shippedProjects = [
     id: 13,
     title: "StayOps AI",
     description:
-      "Designed an AI operations manager that prioritizes work across eight properties while explicitly separating recommendations from consequential actions requiring human approval.",
+      "Designed an AI operations manager that prioritizes work across eight properties while explicitly separating recommendations from consequential actions requiring human approval. Shipped its guest-message triage as a portable Agent Skill, now published as a paid skill on the Agensi marketplace.",
     status: "Launched" as const,
     tags: ["Multi-Agent", "LangGraph", "LangChain", "HITL", "LangSmith"],
     impact: "One prioritized operations view across eight properties",
@@ -200,6 +201,7 @@ export const shippedProjects = [
       "Risk/escalation design",
       "Human-in-the-loop controls",
       "Evaluation framework",
+      "Agent Skill published on Agensi",
     ],
   },
 ];
@@ -251,7 +253,6 @@ export const skills = {
     "JIRA",
     "CI/CD",
     "Jenkins",
-    "Kubernetes",
     "Visio",
     "Confluence"
   ],
@@ -261,15 +262,15 @@ export const experience = [
   {
     id: 1,
     company: "Mutual of Omaha",
-    role: "Technical Lead — Product & Engineering",
+    role: "Technical Lead",
     period: "2019 – Present",
     description:
       "Current scope spans technical product discovery, engineering delivery, enterprise integrations, modernization, and production ownership.",
     highlights: [
-      "Led product and technical delivery for an enterprise print-operations transformation to Fiserv, supporting an initiative delivering ~$1.5M in annual savings.",
+      "Owned the Order Integrator solution design and led application-side engineering for the Fiserv and Regal print-vendor transition, defining impacts across order processing, job costing, shipping, settlement, and archiving and coordinating vendor handoffs, testing, and production rollout; the initiative is estimated to save ~$1.5M annually.",
       "Led discovery and MVP definition for centralized work intake across a Workfront ecosystem supporting ~590 users and ~22K projects annually, mapping Workfront/Fusion/JIRA workflows and delivering implementation-ready requirements.",
       "Designed and delivered a State Filing compliance experience, transforming a fragmented spreadsheet/Fusion workflow into a searchable, permissioned, auditable product.",
-      "Helped shape lifecycle strategy across ~10 warehouse applications, evaluating systems for retirement, maintenance, or modernization.",
+      "Key contributor to lifecycle strategy for ~10 warehouse applications, recommending which systems should be retired, maintained, or modernized; estimated ~$178K in annual savings.",
       "Defined technical architecture and implementation requirements for API/data integrations spanning MuleSoft, enterprise databases, Workfront, and downstream systems.",
       "Maintained hands-on technical depth across Java/Spring Boot, APIs, SQL, automation, distributed systems, and production troubleshooting.",
     ],
@@ -277,7 +278,7 @@ export const experience = [
   {
     id: 2,
     company: "Tech Mahindra (formerly Mahindra Satyam)",
-    role: "Technical Team Lead / Onsite Coordinator",
+    role: "Team Lead / Onsite Coordinator / Senior Software Developer",
     period: "2008 – 2016",
     description:
       "Led globally distributed engineering teams delivering enterprise workforce-management capabilities supporting Union Pacific Railroad operations across 23 states.",
