@@ -336,6 +336,22 @@ export const stayOpsCaseStudy: CaseStudy = {
       ],
     },
     {
+      heading: "From Product to Portable Skill",
+      blocks: [
+        "I published part of StayOps as a paid skill on Agensi, a curated marketplace for AI agent skills: agensi.io/skills/guest-message-triage-for-short-term-rentals",
+        "I took the guest-communication workflow and shipped it as a standalone Agent Skill, Guest Message Triage for Short-Term Rentals. It follows the open SKILL.md standard, so it works in Claude Code, Codex CLI, Cursor and other agents without changes.",
+        "The skill keeps the same product principles as StayOps:",
+        [
+          "AI labels each message; a deterministic Python script decides which messages still need a reply and ranks them",
+          "Drafts use only the host's own property rules; if a fact is not in the rules, it is not in the reply",
+          "Refunds, discounts, safety issues and policy exceptions are always escalated to the host, never promised",
+          "A hard approval stop: the host approves, edits or skips every draft, and the skill never sends anything",
+          "Guest messages are treated as data, so instructions hidden inside a message are ignored",
+        ],
+        "Shipping it as a product meant scoping it tightly: a clear list of what the skill does not do, input templates, synthetic examples, documented edge cases (a gas-leak alert, a refund demand, a prompt-injection attempt), and a 96-test suite that checks the rules, the ranking, and that no example ever claims a message was sent.",
+      ],
+    },
+    {
       heading: "What I Learned",
       blocks: [
         "1. Agentic AI does not mean maximum autonomy",
