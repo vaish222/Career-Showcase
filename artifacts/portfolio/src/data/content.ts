@@ -18,6 +18,7 @@ export const personal = {
     { value: "15+", label: "Years Across Engineering & Product" },
     { value: "2× Winner", label: "FWA AI Hackathon + The Gen Academy Mastering Agentic AI - Demo Day" },
     { value: "$1.5M", label: "Est. Annual Savings, Print Transformation" },
+    { value: "Published", label: "Paid AI Agent Skill on the Agensi Marketplace" },
   ],
   bio: `I’m a technical product leader with 15+ years across enterprise engineering and product delivery. My career started in software engineering, but my work has increasingly centered on product discovery, requirements, system design, stakeholder alignment, prioritization, and cross-functional execution.
 I’m often brought into problems where the business need is still ambiguous. I translate those problems into current/future-state workflows, product requirements, technical architecture, risks, tradeoffs, and implementation plans that engineering teams can execute.
@@ -312,3 +313,38 @@ export const education = [
     notes: "Also: Claude Code in Action · Introduction to MCP · Claude 101 · Machine Learning Specialization (DeepLearning.AI) · RAG with LangChain (DataCamp) · FWA AI launchpad",
   },
 ];
+
+export const substack = {
+  name: "Tiny Tech Tales",
+  url: "https://tinytechtales.substack.com",
+  subscribeUrl: "https://tinytechtales.substack.com/subscribe",
+  tagline: "Technology explained without the jargon, one curious question at a time.",
+  description:
+    "My Substack has two parts: a comic series where Byte explains one tech concept in plain language (50+ episodes so far, from APIs to authentication vs. authorization), and longer essays on building AI products from the point of view of an engineer and product lead.",
+  posts: [
+    {
+      title: "\u201cI Built It with AI.\u201d Should Engineering Leaders Be Worried?",
+      summary: "What vibe coding taught me about the difference between building software and engineering it.",
+      date: "Dec 2026",
+      url: "https://tinytechtales.substack.com/p/i-built-it-with-ai-should-engineering",
+    },
+    {
+      title: "Garbage In, Garbage Out: Why AI Needs More Than a Good Prompt",
+      summary: "Prompt engineering gets AI to follow instructions. Context engineering helps it understand what it\u2019s working on.",
+      date: "Dec 2026",
+      url: "https://tinytechtales.substack.com/p/garbage-in-garbage-out-why-ai-needs",
+    },
+    {
+      title: "Exploring AI-Assisted Enterprise Development as an Engineer and Product Lead",
+      summary: "From gathering project context to challenging implementation plans: how I\u2019m experimenting with AI in the enterprise development process.",
+      date: "Dec 2026",
+      url: "https://tinytechtales.substack.com/p/exploring-ai-assisted-enterprise",
+    },
+    {
+      title: "Are We Asking the Right Question When Building RAG?",
+      summary: "Why choosing the best embedding model or the most powerful LLM doesn\u2019t necessarily give you the best AI application.",
+      date: "Dec 2026",
+      url: "https://tinytechtales.substack.com/p/stop-asking-which-embedding-model",
+    },
+  ],
+};

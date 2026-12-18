@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { SiGithub } from "react-icons/si";
 import { ArrowDown, Calendar, ArrowUpRight, Linkedin, Mail } from "lucide-react";
-import { personal, projects, shippedProjects, skills, experience, education } from "@/data/content";
+import { personal, projects, shippedProjects, skills, experience, education, substack } from "@/data/content";
 import { writingNotes } from "@/data/writing-notes";
 import { Navbar } from "@/components/navbar";
 import { useEffect, useState } from "react";
@@ -536,24 +536,60 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6 p-8 rounded-2xl bg-card border border-card-border">
-              <div>
-                <h4 className="text-xl font-bold mb-3 text-foreground">
-                  Technical Concepts, Made Simple
-                </h4>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  I explain technical concepts in plain language, without assuming a technical background.
-                </p>
+            <div className="mt-16">
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
+                <div className="max-w-2xl">
+                  <div className="text-xs font-mono text-primary uppercase tracking-wider mb-3">On Substack</div>
+                  <h4 className="text-3xl font-bold mb-3 text-foreground">{substack.name}</h4>
+                  <p className="text-lg text-foreground/90 mb-2">{substack.tagline}</p>
+                  <p className="text-muted-foreground leading-relaxed">{substack.description}</p>
+                </div>
+                <div className="flex gap-4 shrink-0">
+                  <a
+                    href={substack.subscribeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Subscribe to ${substack.name} on Substack (opens in a new tab)`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    Subscribe <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                  <a
+                    href={substack.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`All posts on ${substack.name} (opens in a new tab)`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm font-medium text-foreground hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  >
+                    All posts <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
-              <a
-                href="https://substack.com/@tinytechtales"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Read on Substack (opens in a new tab)"
-                className="inline-flex items-center gap-2 self-start md:self-auto shrink-0 text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              >
-                Read on Substack <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                {substack.posts.map((post) => (
+                  <motion.div key={post.url} variants={itemVariants} className="h-full">
+                    <a
+                      href={post.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Read on Substack: ${post.title} (opens in a new tab)`}
+                      className="group flex flex-col justify-between p-8 rounded-2xl bg-card border border-card-border hover:border-primary/50 transition-all duration-300 h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    >
+                      <div>
+                        <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-4">
+                          Substack Essay · {post.date}
+                        </div>
+                        <h5 className="text-xl font-bold mb-3 text-foreground">{post.title}</h5>
+                        <p className="text-muted-foreground text-sm leading-relaxed mb-6">{post.summary}</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-sm font-medium text-primary group-hover:underline">
+                        Read on Substack <ArrowUpRight size={14} aria-hidden="true" />
+                      </span>
+                    </a>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </motion.div>
         </section>
