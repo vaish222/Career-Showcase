@@ -18,12 +18,12 @@ export const personal = {
     { value: "15+", label: "Years Across Engineering & Product" },
     { value: "2× Winner", label: "FWA AI Hackathon + The Gen Academy Mastering Agentic AI - Demo Day" },
     { value: "$1.5M", label: "Est. Annual Savings, Print Transformation" },
-    { value: "Published", label: "Paid AI Agent Skill on the Agensi Marketplace" },
+    { value: "2 Published", label: "Paid AI Agent Skills on the Agensi Marketplace" },
   ],
   bio: `I’m a technical product leader with 15+ years across enterprise engineering and product delivery. My career started in software engineering, but my work has increasingly centered on product discovery, requirements, system design, stakeholder alignment, prioritization, and cross-functional execution.
 I’m often brought into problems where the business need is still ambiguous. I translate those problems into current/future-state workflows, product requirements, technical architecture, risks, tradeoffs, and implementation plans that engineering teams can execute.
 That combination of engineering depth and product thinking lets me move comfortably between users, business stakeholders, designers, engineers, vendors, and leadership—and still go deep into APIs, data, integrations, cloud, and AI when the problem requires it.
-I also ship AI products end to end. I packaged the guest-message triage from my StayOps AI project as a portable Agent Skill and published it as a paid skill on the Agensi marketplace, where hosts can use it in Claude Code, Cursor, and other AI agents.
+I also ship AI products end to end. I have published two paid Agent Skills on the Agensi marketplace, each packaged from one of my projects: Guest Message Triage, from StayOps AI, and Product Decision Matrix, from my AI Product Decision Assistant. Both work in Claude Code, Cursor, and other AI agents.
 
 What I bring: Product discovery · Technical strategy · 0→1 execution · AI product design · Shipped Agent Skills · Cross-functional leadership · Enterprise platforms`,
 };
@@ -153,7 +153,7 @@ export const shippedProjects = [
     id: 10,
     title: "AI Product Decision Assistant",
     description:
-      "Built a transparent decision-support product that helps teams define a decision, capture project and enterprise context, generate evaluation criteria, compare options, and reach a recommendation. The experience clearly separates user facts, AI inferences, validated ratings, and deterministic weighted calculations.",
+      "Built a transparent decision-support product that helps teams define a decision, capture project and enterprise context, generate evaluation criteria, compare options, and reach a recommendation. The experience clearly separates user facts, AI inferences, validated ratings, and deterministic weighted calculations. Its decision method is now published as the paid Product Decision Matrix skill on the Agensi marketplace.",
     status: "Launched" as const,
     tags: ["Product Decisions", "AI Evaluation", "React", "OpenAI", "Ollama"],
     impact: "Explainable recommendations with deterministic scoring",
@@ -165,6 +165,7 @@ export const shippedProjects = [
       "Enterprise constraint modeling",
       "AI criteria generation",
       "Transparent scoring logic",
+      "Agent Skill published on Agensi",
     ],
   },
   {
