@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { SiGithub } from "react-icons/si";
 import { ArrowDown, Calendar, ArrowUpRight, Linkedin, Mail } from "lucide-react";
 import { personal, projects, shippedProjects, skills, experience, education, substack } from "@/data/content";
@@ -51,6 +51,7 @@ function ProfilePhoto() {
 }
 
 export default function Home() {
+  const reduceMotion = useReducedMotion();
   useEffect(() => {
     const section = window.location.hash.slice(1);
     if (section === "projects" || section === "shipped" || section === "blog") {
@@ -64,81 +65,74 @@ export default function Home() {
       <Navbar />
       
       <main>
-        {/* HERO SECTION */}
-        <section 
-          id="hero" 
-          className="relative min-h-screen flex items-center pt-24 pb-12 px-6 md:px-12 max-w-6xl mx-auto"
+        {/* HERO SECTION: animated portrait plays once and holds on the final frame */}
+        <section
+          id="hero"
+          className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-[#0b0f1a]"
         >
-          <div className="w-full grid md:grid-cols-[1fr_auto] gap-12 md:gap-16 items-center">
-            {/* Left: Text */}
-            <motion.div 
-              initial="hidden"
-              animate="visible"
-              variants={sectionVariants}
+          {reduceMotion ? (
+            <img
+              src="/hero/portrait-end.webp"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
+            />
+          ) : (
+            <video
+              className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              poster="/hero/portrait-start.webp"
+              aria-hidden="true"
+              tabIndex={-1}
             >
-              {/* Availability tags */}
-              <motion.div variants={itemVariants} className="flex flex-wrap gap-2 mb-8">
-                {personal.availabilityTags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-border/60 bg-muted/30 text-muted-foreground"
-                  >
-                    {tag === personal.availabilityTags[0] && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#86e5b4] inline-block" />
-                    )}
-                    {tag}
-                  </span>
-                ))}
-              </motion.div>
+              <source src="/hero/portrait.mp4" type="video/mp4" />
+              <source src="/hero/portrait.webm" type="video/webm" />
+            </video>
+          )}
 
-              <motion.h1 
+          {/* Shade the top so the navigation stays readable over the close-up */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-background/80 to-transparent"
+          />
+
+          {/* Darken the bottom so the name stays readable over the image */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-background via-background/70 to-transparent"
+          />
+
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={sectionVariants}
+            className="absolute inset-x-0 bottom-0 px-6 md:px-12 pb-24 md:pb-20"
+          >
+            <div className="max-w-6xl mx-auto text-center md:text-left">
+              <motion.h1
                 variants={itemVariants}
-                className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-foreground leading-[1.1]"
+                className="text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.05] drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]"
               >
                 {personal.name}
               </motion.h1>
-              <motion.p 
+              <motion.p
                 variants={itemVariants}
-                className="text-xl md:text-2xl text-muted-foreground max-w-2xl leading-relaxed mb-10 font-light"
+                className="mt-4 text-lg md:text-2xl text-white/85 font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
               >
-                {personal.tagline}
+                {personal.title}
               </motion.p>
-              
-            </motion.div>
+            </div>
+          </motion.div>
 
-            {/* Right: Photo card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-              className="hidden md:flex flex-col items-center"
-            >
-              <div className="relative w-64 h-72 rounded-2xl overflow-hidden border border-border/50 bg-card shadow-2xl shadow-black/40">
-                <ProfilePhoto />
-              </div>
-              <div className="mt-4 text-center">
-                <p className="font-semibold text-foreground">{personal.name}</p>
-                <p className="text-sm text-muted-foreground">{personal.title}</p>
-              </div>
-              <div className="flex items-center gap-3 mt-3">
-                <a href={`mailto:${personal.email}`} className="p-2 rounded-full bg-muted/40 text-muted-foreground hover:text-foreground transition-colors" aria-label="Email">
-                  <Mail size={16} />
-                </a>
-                <a href={personal.linkedin} target="_blank" rel="noreferrer" className="p-2 rounded-full bg-muted/40 text-muted-foreground hover:text-foreground transition-colors" aria-label="LinkedIn">
-                  <Linkedin size={16} />
-                </a>
-                <a href={personal.github} target="_blank" rel="noreferrer" className="p-2 rounded-full bg-muted/40 text-muted-foreground hover:text-foreground transition-colors" aria-label="GitHub">
-                  <SiGithub size={16} />
-                </a>
-              </div>
-            </motion.div>
-          </div>
-
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5, duration: 1 }}
-            className="absolute bottom-12 left-6 md:left-12 animate-bounce text-muted-foreground"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce motion-reduce:animate-none text-white/70"
+            aria-hidden="true"
           >
             <ArrowDown size={24} />
           </motion.div>
