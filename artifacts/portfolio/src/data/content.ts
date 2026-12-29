@@ -30,6 +30,17 @@ What I bring: Product discovery · Technical strategy · 0→1 execution · AI p
 
 export const projects = [
   {
+    id: 14,
+    title: "Customer Communication Tracking & Analytics",
+    description:
+      "Leading requirements discovery and solution design for a customer communication tracking and analytics application, refining functional and data requirements with business stakeholders. Using AI-assisted development, I turn requirements, stakeholder discussions, and meeting notes into the data model, C3-level architecture, and implementation plan, challenging each AI draft against the requirements and team decisions before it goes to engineering.",
+    status: "In Progress" as const,
+    tags: ["Product Discovery", "Solution Design", "AI-Assisted Development", "Data Modeling", "Architecture"],
+    impact: "In progress: data model, C3-level architecture, and implementation plan ahead of build",
+    year: "2026",
+    link: null,
+  },
+  {
     id: 1,
     title: "Enterprise Print Modernization",
     description:
@@ -269,6 +280,8 @@ export const experience = [
     description:
       "Current scope spans technical product discovery, engineering delivery, enterprise integrations, modernization, and production ownership.",
     highlights: [
+      "Leading requirements discovery and solution design for a customer communication tracking and analytics application, refining functional and data requirements with business stakeholders. Using AI-assisted development, I turn requirements, stakeholder discussions, and meeting notes into the data model, C3-level architecture, and implementation plan, challenging each AI draft against the requirements and team decisions before it goes to engineering.",
+      "Conducted the buy-side evaluation for an enterprise communication workflow management system as part of a build-vs-buy decision, assessing Appian and other vendor solutions on capabilities, cost, technical fit, and limitations, and presented findings to inform solution direction.",
       "Owned the Order Integrator solution design and led application-side engineering for the Fiserv and Regal print-vendor transition, defining impacts across order processing, job costing, shipping, settlement, and archiving and coordinating vendor handoffs, testing, and production rollout; the initiative is estimated to save ~$1.5M annually.",
       "Led discovery and MVP definition for centralized work intake across a Workfront ecosystem supporting ~590 users and ~22K projects annually, mapping Workfront/Fusion/JIRA workflows and delivering implementation-ready requirements.",
       "Designed and delivered a State Filing compliance experience, transforming a fragmented spreadsheet/Fusion workflow into a searchable, permissioned, auditable product.",
