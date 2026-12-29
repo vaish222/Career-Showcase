@@ -4,7 +4,7 @@ import { ArrowDown, Calendar, ArrowUpRight, Linkedin, Mail } from "lucide-react"
 import { personal, projects, shippedProjects, skills, experience, education, substack } from "@/data/content";
 import { writingNotes } from "@/data/writing-notes";
 import { Navbar } from "@/components/navbar";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { caseStudyByTitle } from "@/data/case-studies";
 import { ExpandableDescription } from "@/components/expandable-description";
@@ -52,6 +52,30 @@ function ProfilePhoto() {
 
 export default function Home() {
   const reduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  // Replay the portrait each time the hero comes back into view after scrolling away.
+  useEffect(() => {
+    const section = heroRef.current;
+    const video = heroVideoRef.current;
+    if (!section || !video || reduceMotion) return;
+    let leftView = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          leftView = true;
+        } else if (leftView && entry.intersectionRatio >= 0.6) {
+          leftView = false;
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        }
+      },
+      { threshold: [0, 0.6] },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [reduceMotion]);
   useEffect(() => {
     const section = window.location.hash.slice(1);
     if (section === "projects" || section === "shipped" || section === "blog") {
@@ -68,6 +92,7 @@ export default function Home() {
         {/* HERO SECTION: animated portrait plays once and holds on the final frame */}
         <section
           id="hero"
+          ref={heroRef}
           className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-[#0b0f1a]"
         >
           {reduceMotion ? (
@@ -79,6 +104,7 @@ export default function Home() {
             />
           ) : (
             <video
+              ref={heroVideoRef}
               className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
               autoPlay
               muted
@@ -213,7 +239,7 @@ export default function Home() {
                       </span>
                       {"year" in project && project.year && <span className="ml-3 text-sm text-muted-foreground font-mono">{project.year}</span>}
                     </div>
-                    <p className="text-muted-foreground mb-6 leading-relaxed">{caseStudyByTitle.get(project.title)!.overview}</p>
+                    <p className="text-muted-foreground mb-6 leading-relaxed">{caseStudyByTitle.get(project.title)?.overview ?? project.description}</p>
                   </div>
                   
                   <div>
@@ -227,12 +253,14 @@ export default function Home() {
                         </span>
                       ))}
                     </div>
-                    <Link
-                      href={`/work/${caseStudyByTitle.get(project.title)!.slug}`}
-                      className="inline-flex items-center mt-6 text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                    >
-                      View case study →
-                    </Link>
+                    {caseStudyByTitle.has(project.title) && (
+                      <Link
+                        href={`/work/${caseStudyByTitle.get(project.title)!.slug}`}
+                        className="inline-flex items-center mt-6 text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                      >
+                        View case study →
+                      </Link>
+                    )}
                   </div>
                 </motion.div>
               ))}

@@ -22,14 +22,20 @@ export type CaseStudy = {
   detailSections?: { heading: string; blocks: (string | string[])[] }[];
 };
 
-const print = projects[0];
-const intake = projects[1];
-const legacy = projects[2];
-const compliance = projects[3];
-const warehouse = projects[4];
-const reporting = projects[5];
-const integration = projects[6];
-const mentoring = projects[7];
+// Look projects up by id so their order in content.ts can change freely.
+const projectById = (id: number) => {
+  const project = projects.find((p) => p.id === id);
+  if (!project) throw new Error(`No project with id ${id}`);
+  return project;
+};
+const print = projectById(1);
+const intake = projectById(2);
+const legacy = projectById(3);
+const compliance = projectById(4);
+const warehouse = projectById(5);
+const reporting = projectById(6);
+const integration = projectById(7);
+const mentoring = projectById(8);
 const pantry = shippedProjects[0];
 const career = shippedProjects[1];
 
