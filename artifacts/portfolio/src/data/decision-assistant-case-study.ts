@@ -83,6 +83,20 @@ export const decisionAssistantCaseStudy: CaseStudy = {
       ],
     },
     {
+      heading: "From Product to Portable Skill",
+      blocks: [
+        "I published the decision method behind this product as a paid skill on Agensi, a curated marketplace for AI agent skills: agensi.io/skills/product-decision-matrix",
+        "Product Decision Matrix follows the open SKILL.md standard, so it works in Claude Code, Codex CLI, Cursor and other agents. It keeps the same principle as the app: AI informs the decision, deterministic logic calculates it, and humans stay accountable.",
+        [
+          "Two hard approval stops: the user approves the criteria, then confirms the Must Have results, before anything is scored",
+          "A bundled Python script calculates every weight, score, rank and sensitivity check; the AI never picks the winner",
+          "Any option that fails a Must Have is ruled out, however well it scores",
+          "The report separates user facts, AI judgments and calculations, and can produce an Architecture Decision Record",
+        ],
+        "Shipping it as a product meant scoping it tightly: an input template, a complete synthetic example run, documented edge cases (a tie, a conditional result, no eligible option), and an 84-test suite that checks the scoring rules and that the examples match the script's real output.",
+      ],
+    },
+    {
       heading: "What I Learned",
       blocks: [
         "The strongest AI decision-support products do not simply ask a model, “What should we choose?”",
